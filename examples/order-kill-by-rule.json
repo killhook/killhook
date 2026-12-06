@@ -1,0 +1,13 @@
+{
+  "type": "order",
+  "v": "0.1",
+  "id": "o-1",
+  "target": "anl://alex/coder",
+  "level": "kill",
+  "reason": "same tool call repeated 12 times",
+  "issued_by": { "type": "rule", "id": "loop-1" },
+  "issued_at": "2026-11-30T18:00:00Z",
+  "expires_at": "2026-11-30T18:05:00Z",
+  "epoch": 7,
+  "require": "confirmed"
+}
