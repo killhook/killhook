@@ -23,7 +23,7 @@ framework, agent-to-agent protocol or tool protocol.
 
 | Path | What it is |
 | --- | --- |
-| [`draft/`](draft/) | The Internet-Draft, `draft-vaikri-killhook-00`: xml2rfc source and the generated text |
+| [`draft/`](draft/) | The Internet-Draft, `draft-krishnamoorthy-killhook-00`: xml2rfc source and the generated text |
 | [`schema/`](schema/) | JSON Schema for the order, report and reset records, version 0.1 |
 | [`examples/`](examples/) | The example records from the draft as separate files; each validates against the schema |
 | [`CONFORMANCE.md`](CONFORMANCE.md) | What an implementation must do to claim conformance |
@@ -32,7 +32,7 @@ To rebuild the text from the source:
 
 ```
 pip install xml2rfc
-xml2rfc --text draft/draft-vaikri-killhook-00.xml -o draft/draft-vaikri-killhook-00.txt
+xml2rfc --text draft/draft-krishnamoorthy-killhook-00.xml -o draft/draft-krishnamoorthy-killhook-00.txt
 ```
 
 ## Implementations and measurement

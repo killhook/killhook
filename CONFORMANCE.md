@@ -1,6 +1,6 @@
 # Conformance
 
-This page restates the conformance rule of `draft-vaikri-killhook-00`. Where
+This page restates the conformance rule of `draft-krishnamoorthy-killhook-00`. Where
 the two differ, the draft governs.
 
 ## Hookable (defined in version 00)
@@ -43,6 +43,6 @@ confines agents today is doing so beyond what this specification covers.
 ## Claiming conformance
 
 State the level and the draft version together, for example
-"KillHook Hookable, draft-vaikri-killhook-00". There is no certification body.
+"KillHook Hookable, draft-krishnamoorthy-killhook-00". There is no certification body.
 A claim is the implementer's own, and the AgentOutlaw benchmark is one way for
 others to check it.
