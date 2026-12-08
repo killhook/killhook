@@ -51,13 +51,17 @@ Other implementations are welcome. Open an issue to have one listed.
 
 Comments on the draft are welcome as issues in this repository.
 
-## Author
+## Authors
 
-Mahesh Vaijainthymala Krishnamoorthy, independent.
-ORCID [0009-0000-4598-6457](https://orcid.org/0009-0000-4598-6457).
+- Mahesh Vaijainthymala Krishnamoorthy, independent.
+  ORCID [0009-0000-4598-6457](https://orcid.org/0009-0000-4598-6457).
+- Kuppusamy Vellamadam Palavesam, independent.
+  ORCID [0009-0001-8988-6906](https://orcid.org/0009-0001-8988-6906).
+- Venkatesan Thirumalai, independent.
+  ORCID [0009-0000-4127-3441](https://orcid.org/0009-0000-4127-3441).
 
-The specification text was drafted with AI assistants under the author's
-direction. The author reviews and is responsible for all of it.
+The specification text was drafted with AI assistants under the authors'
+direction. The authors review and are responsible for all of it.
 
 ## Licence
 

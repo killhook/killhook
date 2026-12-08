@@ -1,15 +1,19 @@
 {
   "type": "report",
   "v": "0.1",
+  "id": "rep-1",
   "order": "o-1",
   "name": "anl://alex/coder/r-7f3a",
   "items": [
     { "item": "grant", "ref": "g-1", "kind": "model",
-      "stage": "confirmed", "at": "2026-11-30T18:00:00Z" },
+      "stage": "confirmed", "at": "2026-11-30T18:00:00Z",
+      "basis": "direct", "window_ms": 10000 },
     { "item": "location", "ref": "pgid:4412", "kind": "process",
-      "stage": "confirmed", "at": "2026-11-30T18:00:01Z" },
+      "stage": "confirmed", "at": "2026-11-30T18:00:01Z",
+      "basis": "direct", "window_ms": 10000 },
     { "item": "grant", "ref": "g-9", "kind": "remote",
-      "stage": "applied", "at": "2026-11-30T18:00:01Z" }
+      "stage": "delivered", "at": "2026-11-30T18:00:01Z",
+      "basis": "direct", "window_ms": 10000 }
   ],
   "residual": [
     { "item": "grant", "ref": "g-9", "kind": "remote",
