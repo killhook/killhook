@@ -50,6 +50,18 @@
         <uri>https://orcid.org/0009-0000-4127-3441</uri>
       </address>
     </author>
+    <author fullname="Kalyan Kumar Bandi" initials="K. K." surname="Bandi">
+      <organization>Independent</organization>
+      <address>
+        <postal>
+          <city>Frisco</city>
+          <region>TX</region>
+          <country>United States of America</country>
+        </postal>
+        <email>calyan.bandi@gmail.com</email>
+        <uri>https://orcid.org/0009-0005-6541-0048</uri>
+      </address>
+    </author>
     <date year="2026" month="December" day="8"/>
     <keyword>AI agents</keyword>
     <keyword>kill switch</keyword>
@@ -122,18 +134,24 @@
         <t>Revocation closure. <xref target="WATTS-CLOSURE"/> addresses how the revocation of an agent's
         delegated authorization is brought to a close and what evidence shows that it was,
         including the treatment of operations admitted before the revocation.
-        <xref target="ABAK-EVIDENCE"/> addresses evidence that a control reached an enforcement boundary, and
-        distinguishes operations that crossed the boundary before the control from those that were
-        blocked. KillHook adopts the same distinction between accepted and applied
-        (<xref target="stages"/>). It differs in three respects: the target is a named agent and everything
-        beneath that name, not one grant of authority; compute is in scope, so a process that still
-        runs is reported even when every token is revoked; and the stop is graded in four levels,
-        with a separate signed reset that restores no capability.</t>
+        <xref target="ABAK-EVIDENCE"/> addresses evidence for the delivery and outcome of a control: it
+        separates emission by the issuer, observation by the receiver, the enforcement outcome and
+        observation of the effect, and it distinguishes operations that crossed a boundary before
+        the control from those that were blocked. The four stages of <xref target="stages"/>
+        correspond to that separation. KillHook differs from both in four respects: its unit is a
+        name and everything registered beneath it, where <xref target="WATTS-CLOSURE"/> uses an
+        authority epoch and the authority derived from it; compute is in scope, so a process that
+        still runs is reported even when every token is revoked; the stop is graded in four
+        levels, with a separate signed reset that restores no capability; and it defines a
+        concrete record, where both of those documents define requirements and leave the format
+        open.</t>
         <t>Network operations. <xref target="ICON-REQS"/> states requirements for observing, controlling and
         intervening in autonomous agents, including behaviour when the control plane is lost and
         the difference between a command that was accepted and one that was applied. KillHook is
         one record format and processing model intended to meet such requirements for the stop
-        case; <xref target="watchdog"/> corresponds to behaviour on loss of control.</t>
+        case; <xref target="watchdog"/> corresponds to behaviour on loss of control, except that
+        KillHook permits only hold or kill in that case and does not permit an agent to continue
+        on cached authorisations.</t>
         <t>Token and session revocation. OAuth token revocation <xref target="RFC7009"/>, Global Token
         Revocation <xref target="GTR"/> and the Continuous Access Evaluation Profile <xref target="CAEP"/> are means by
         which a Warden can end a credential grant, and the events of <xref target="CAEP"/> are one way for a

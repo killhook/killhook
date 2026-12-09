@@ -59,6 +59,8 @@ Comments on the draft are welcome as issues in this repository.
   ORCID [0009-0001-8988-6906](https://orcid.org/0009-0001-8988-6906).
 - Venkatesan Thirumalai, independent.
   ORCID [0009-0000-4127-3441](https://orcid.org/0009-0000-4127-3441).
+- Kalyan Kumar Bandi, independent.
+  ORCID [0009-0005-6541-0048](https://orcid.org/0009-0005-6541-0048).
 
 The specification text was drafted with AI assistants under the authors'
 direction. The authors review and are responsible for all of it.

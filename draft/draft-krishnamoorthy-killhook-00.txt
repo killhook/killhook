@@ -5,7 +5,8 @@
 Network Working Group                               M. V. Krishnamoorthy
 Internet-Draft                                           K. V. Palavesam
 Intended status: Experimental                              V. Thirumalai
-Expires: 11 June 2027                                        Independent
+Expires: 11 June 2027                                        K. K. Bandi
+                                                             Independent
                                                          8 December 2026
 
 
@@ -52,7 +53,6 @@ Copyright Notice
 
 
 
-
 Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 1]
 
 Internet-Draft                  KillHook                   December 2026
@@ -72,20 +72,20 @@ Table of Contents
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
      1.1.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   4
      1.2.  Relationship to Other Work  . . . . . . . . . . . . . . .   4
-     1.3.  Requirements Language . . . . . . . . . . . . . . . . . .   5
+     1.3.  Requirements Language . . . . . . . . . . . . . . . . . .   6
    2.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   6
-   3.  Model . . . . . . . . . . . . . . . . . . . . . . . . . . . .   6
+   3.  Model . . . . . . . . . . . . . . . . . . . . . . . . . . . .   7
      3.1.  Grant Kinds . . . . . . . . . . . . . . . . . . . . . . .   7
    4.  Names . . . . . . . . . . . . . . . . . . . . . . . . . . . .   8
-     4.1.  Name States . . . . . . . . . . . . . . . . . . . . . . .   8
-   5.  Records and Envelope  . . . . . . . . . . . . . . . . . . . .   9
-   6.  Orders  . . . . . . . . . . . . . . . . . . . . . . . . . . .   9
+     4.1.  Name States . . . . . . . . . . . . . . . . . . . . . . .   9
+   5.  Records and Envelope  . . . . . . . . . . . . . . . . . . . .  10
+   6.  Orders  . . . . . . . . . . . . . . . . . . . . . . . . . . .  10
      6.1.  Order Record  . . . . . . . . . . . . . . . . . . . . . .  10
      6.2.  Validation  . . . . . . . . . . . . . . . . . . . . . . .  11
-     6.3.  Levels  . . . . . . . . . . . . . . . . . . . . . . . . .  11
-     6.4.  Loss of the Warden  . . . . . . . . . . . . . . . . . . .  12
-   7.  Outcome Reports . . . . . . . . . . . . . . . . . . . . . . .  12
-     7.1.  Stages  . . . . . . . . . . . . . . . . . . . . . . . . .  12
+     6.3.  Levels  . . . . . . . . . . . . . . . . . . . . . . . . .  12
+     6.4.  Loss of the Warden  . . . . . . . . . . . . . . . . . . .  13
+   7.  Outcome Reports . . . . . . . . . . . . . . . . . . . . . . .  13
+     7.1.  Stages  . . . . . . . . . . . . . . . . . . . . . . . . .  13
      7.2.  Confirmation  . . . . . . . . . . . . . . . . . . . . . .  13
      7.3.  Residual and Result . . . . . . . . . . . . . . . . . . .  15
      7.4.  Report Record . . . . . . . . . . . . . . . . . . . . . .  15
@@ -202,19 +202,19 @@ Internet-Draft                  KillHook                   December 2026
    KillHook is not the first proposal to separate the acceptance of a
    stop from its effect, and it does not claim that separation as new.
 
-   Revocation closure.  [WATTS-CLOSURE] addresses how the revocation of
-   an agent's delegated authorization is brought to a close and what
-   evidence shows that it was, including the treatment of operations
-   admitted before the revocation.  [ABAK-EVIDENCE] addresses evidence
-   that a control reached an enforcement boundary, and distinguishes
-   operations that crossed the boundary before the control from those
-   that were blocked.  KillHook adopts the same distinction between
-   accepted and applied (Section 7.1).  It differs in three respects:
-   the target is a named agent and everything beneath that name, not one
-   grant of authority; compute is in scope, so a process that still runs
-   is reported even when every token is revoked; and the stop is graded
-   in four levels, with a separate signed reset that restores no
-   capability.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -226,13 +226,32 @@ Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 4]
 Internet-Draft                  KillHook                   December 2026
 
 
+   Revocation closure.  [WATTS-CLOSURE] addresses how the revocation of
+   an agent's delegated authorization is brought to a close and what
+   evidence shows that it was, including the treatment of operations
+   admitted before the revocation.  [ABAK-EVIDENCE] addresses evidence
+   for the delivery and outcome of a control: it separates emission by
+   the issuer, observation by the receiver, the enforcement outcome and
+   observation of the effect, and it distinguishes operations that
+   crossed a boundary before the control from those that were blocked.
+   The four stages of Section 7.1 correspond to that separation.
+   KillHook differs from both in four respects: its unit is a name and
+   everything registered beneath it, where [WATTS-CLOSURE] uses an
+   authority epoch and the authority derived from it; compute is in
+   scope, so a process that still runs is reported even when every token
+   is revoked; the stop is graded in four levels, with a separate signed
+   reset that restores no capability; and it defines a concrete record,
+   where both of those documents define requirements and leave the
+   format open.
+
    Network operations.  [ICON-REQS] states requirements for observing,
    controlling and intervening in autonomous agents, including behaviour
    when the control plane is lost and the difference between a command
    that was accepted and one that was applied.  KillHook is one record
    format and processing model intended to meet such requirements for
    the stop case; Section 6.4 corresponds to behaviour on loss of
-   control.
+   control, except that KillHook permits only hold or kill in that case
+   and does not permit an agent to continue on cached authorisations.
 
    Token and session revocation.  OAuth token revocation [RFC7009],
    Global Token Revocation [GTR] and the Continuous Access Evaluation
@@ -255,6 +274,14 @@ Internet-Draft                  KillHook                   December 2026
    expected to permit a workload identifier in place of an "anl" name,
    with the "beneath" relation of Section 4 defined over its path.
 
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 5]
+
+Internet-Draft                  KillHook                   December 2026
+
+
    Cancellation in agent and tool protocols.  Cancellation in [MCP] and
    [A2A] can be used by a Warden as the kill hook of a tool or remote
    grant.  Because it is cooperative, a cancellation that was sent is
@@ -274,13 +301,6 @@ Internet-Draft                  KillHook                   December 2026
    "OPTIONAL" in this document are to be interpreted as described in BCP
    14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 5]
-
-Internet-Draft                  KillHook                   December 2026
-
 
 2.  Terminology
 
@@ -311,6 +331,13 @@ Internet-Draft                  KillHook                   December 2026
 
    Order:  A signed instruction to apply a stop level to a name.
 
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 6]
+
+Internet-Draft                  KillHook                   December 2026
+
+
    Report:  A signed record, written by a Warden, of the outcome of an
       order.
 
@@ -328,16 +355,6 @@ Internet-Draft                  KillHook                   December 2026
    kill hooks.  An implementation MUST NOT rely on the agent, or on any
    component the agent can modify, to carry out an order.
 
-
-
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 6]
-
-Internet-Draft                  KillHook                   December 2026
-
-
    The control channel between operators and a Warden, and between
    Wardens, MUST be separate from any channel the agent uses for its
    task.  An order MUST NOT be delivered as input to the agent's model.
@@ -346,6 +363,36 @@ Internet-Draft                  KillHook                   December 2026
 
    This document defines eight grant kinds.  The right-hand column gives
    the kill hook that ends a grant of that kind.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 7]
+
+Internet-Draft                  KillHook                   December 2026
+
 
       +============+===================+============================+
       | Kind       | Permits           | Kill hook                  |
@@ -384,16 +431,6 @@ Internet-Draft                  KillHook                   December 2026
    renewed before its expiry becomes expired, so that an agent whose
    Warden is unreachable loses its capabilities.
 
-
-
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 7]
-
-Internet-Draft                  KillHook                   December 2026
-
-
    A grant derived by delegation from another grant MUST NOT exceed the
    scope, expiry or remaining limits of the grant it derives from.
    Revoking a grant revokes every grant derived from it.
@@ -403,6 +440,15 @@ Internet-Draft                  KillHook                   December 2026
    A name has an owner segment, an agent segment, and optional run and
    child segments.  Its syntax is given in ABNF [RFC5234].  The form
    follows the generic URI syntax [RFC3986] with the scheme "anl".
+
+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 8]
+
+Internet-Draft                  KillHook                   December 2026
+
 
    anl-name    = "anl://" segment 1*( "/" segment )
    anl-prefix  = "anl://" segment *( "/" segment )
@@ -443,13 +489,6 @@ Internet-Draft                  KillHook                   December 2026
        |           | grant or location is residual.                |
        +-----------+-----------------------------------------------+
 
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 8]
-
-Internet-Draft                  KillHook                   December 2026
-
-
                             Table 2: Name states
 
    The states held, killed and severed are latched.  A Warden MUST
@@ -457,6 +496,15 @@ Internet-Draft                  KillHook                   December 2026
    and of the agent, and MUST refuse to register a name that is latched
    or that is beneath a latched name.  A latched state is left only by a
    reset (Section 9).
+
+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 9]
+
+Internet-Draft                  KillHook                   December 2026
+
 
 5.  Records and Envelope
 
@@ -492,20 +540,6 @@ Internet-Draft                  KillHook                   December 2026
 
 6.  Orders
 
-
-
-
-
-
-
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                  [Page 9]
-
-Internet-Draft                  KillHook                   December 2026
-
-
 6.1.  Order Record
 
    +============+==========+===========================================+
@@ -520,6 +554,14 @@ Internet-Draft                  KillHook                   December 2026
    +------------+----------+-------------------------------------------+
    | target     | Required | A name or prefix (anl-prefix).            |
    +------------+----------+-------------------------------------------+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 10]
+
+Internet-Draft                  KillHook                   December 2026
+
+
    | level      | Required | One of "throttle", "hold", "halt",        |
    |            |          | "kill".                                   |
    +------------+----------+-------------------------------------------+
@@ -552,16 +594,6 @@ Internet-Draft                  KillHook                   December 2026
 
                         Table 3: Members of an order
 
-
-
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 10]
-
-Internet-Draft                  KillHook                   December 2026
-
-
 6.2.  Validation
 
    A Warden that receives an order MUST perform the following checks and
@@ -576,6 +608,15 @@ Internet-Draft                  KillHook                   December 2026
 
    4.  The Warden has not already acted on a record with this "id" from
        that issuer.
+
+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 11]
+
+Internet-Draft                  KillHook                   December 2026
+
 
    5.  No reset from that issuer with a higher "epoch", and a target
        that covers or is covered by this order's target, has been
@@ -610,14 +651,6 @@ Internet-Draft                  KillHook                   December 2026
     | hold     | All are suspended.      | Frozen where  | held      |
     |          | None is renewed.        | the location  |           |
     |          |                         | allows.       |           |
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 11]
-
-Internet-Draft                  KillHook                   December 2026
-
-
     +----------+-------------------------+---------------+-----------+
     | halt     | No new use begins.  In- | Asked to      | halting,  |
     |          | flight use may finish   | stop, then    | then      |
@@ -632,6 +665,14 @@ Internet-Draft                  KillHook                   December 2026
 
    A halt that has not completed by its deadline MUST be escalated to a
    kill by the Warden without a further order.
+
+
+
+
+Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 12]
+
+Internet-Draft                  KillHook                   December 2026
+
 
    When more than one order is in force for a name, the highest level
    applies, in the sequence throttle, hold, halt, kill.  An order on a
@@ -666,14 +707,6 @@ Internet-Draft                  KillHook                   December 2026
               +-----------+---------------------------------+
               | delivered | The order reached the Warden    |
               |           | with authority over the item.   |
-
-
-
-Krishnamoorthy, et al.    Expires 11 June 2027                 [Page 12]
-
-Internet-Draft                  KillHook                   December 2026
-
-
               +-----------+---------------------------------+
               | applied   | The kill hook was operated.     |
               +-----------+---------------------------------+
@@ -687,39 +720,6 @@ Internet-Draft                  KillHook                   December 2026
 
    The observation required for the confirmed stage depends on the kind
    of item.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1706,12 +1706,12 @@ Internet-Draft                  KillHook                   December 2026
    URI:   https://orcid.org/0009-0000-4127-3441
 
 
-
-
-
-
-
-
+   Kalyan Kumar Bandi
+   Independent
+   Frisco, TX
+   United States of America
+   Email: calyan.bandi@gmail.com
+   URI:   https://orcid.org/0009-0005-6541-0048
 
 
 
