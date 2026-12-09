@@ -62,7 +62,7 @@
         <uri>https://orcid.org/0009-0005-6541-0048</uri>
       </address>
     </author>
-    <date year="2026" month="December" day="8"/>
+    <date year="2026" month="December" day="9"/>
     <keyword>AI agents</keyword>
     <keyword>kill switch</keyword>
     <keyword>stop order</keyword>
@@ -166,7 +166,13 @@
         <t>Workload identity. The names of <xref target="names"/> identify a running agent and its children.
         Workload identifiers such as those of <xref target="WIMSE-ARCH"/> and <xref target="SPIFFE"/> identify running
         software. A future revision is expected to permit a workload identifier in place of an
-        "anl" name, with the "beneath" relation of <xref target="names"/> defined over its path.</t>
+        "anl" name, with the "beneath" relation of <xref target="names"/> defined over its path.
+        The Workload Authorization Grant <xref target="WAG"/> lets a platform issue a
+        short-lived grant that names one workload, such as an agent, which the workload exchanges
+        for an access token at an authorization server. It gives each agent its own identifier
+        and credential, which is what a credential grant (<xref target="grant-kinds"/>) relies
+        on. It does not address stopping a workload or calls that a workload has already
+        made.</t>
         <t>Cancellation in agent and tool protocols. Cancellation in <xref target="MCP"/> and <xref target="A2A"/> can
         be used by a Warden as the kill hook of a tool or remote grant. Because it is cooperative,
         a cancellation that was sent is recorded as applied and never, by itself, as confirmed
@@ -982,6 +988,18 @@ lower-alnum = %x61-7A / DIGIT
             <author><organization>SPIFFE</organization></author>
             <date/>
           </front>
+        </reference>
+        <reference anchor="WAG" target="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">
+          <front>
+            <title>Workload Authorization Grant</title>
+            <author fullname="P. Carleton" initials="P." surname="Carleton" role="editor"/>
+            <author fullname="N. Steele" initials="N." surname="Steele"/>
+            <author fullname="A. Parecki" initials="A." surname="Parecki"/>
+            <author fullname="A. Schwenkschuster" initials="A." surname="Schwenkschuster"/>
+            <author fullname="B. Campbell" initials="B." surname="Campbell"/>
+            <date year="2026" month="November" day="2"/>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-carleton-workload-authz-grant-02"/>
         </reference>
         <reference anchor="WATTS-CLOSURE" target="https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure/">
           <front>
