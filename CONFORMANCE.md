@@ -24,6 +24,9 @@ following. Section names refer to the draft.
       anything that could not be confirmed. A result of "killed" is reported
       only when every item is confirmed; otherwise the result is "severed".
 
+The commit check (the section "Commit Check for Released Calls") is **not** required
+for Hookable. It is specified in version 00 and not yet implemented.
+
 Records must validate against [`schema/killhook.schema.json`](schema/killhook.schema.json).
 The files in [`examples/`](examples/) are a starting set of test inputs.
 
