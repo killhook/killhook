@@ -1,3 +1,10 @@
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/KillHook_banner.png">
+    <img src="assets/KillHook_banner.png" alt="KillHook">
+  </picture>
+</h1>
+
 # KillHook
 
 **A protocol for stopping autonomous AI agents, and proving they stopped.**
