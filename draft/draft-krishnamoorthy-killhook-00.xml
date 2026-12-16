@@ -112,7 +112,10 @@
       <section anchor="scope">
         <name>Scope</name>
         <t>This document specifies the name syntax, the order, the stop levels, the outcome report
-        and the reset record, together with the processing rules for each. It describes the grant
+        and the reset record, together with the processing rules for each. It also specifies the
+        commit check of <xref target="commit-check"/>, by which a system that receives a call from an agent
+        asks whether the agent has been stopped; how a registration is made at such a system is
+        out of scope. It describes the grant
         model only to the extent needed to define what an order does. The issuance and delegation of
         grants, the registration exchange, discovery of agents, and the means by which a location is
         confined are out of scope for this revision.</t>
@@ -222,6 +225,14 @@
         <dd>A signed record, written by a Warden, of the outcome of an order.</dd>
         <dt>Residual:</dt>
         <dd>A grant or location that could not be confirmed stopped.</dd>
+        <dt>Gate:</dt>
+        <dd>The enforcement point that every call an agent makes to an external system passes
+        (<xref target="cc-gate"/>).</dd>
+        <dt>Receiving system:</dt>
+        <dd>A system that carries out a call made by an agent, such as a tool server or an
+        API.</dd>
+        <dt>Call token:</dt>
+        <dd>A signed record that the gate attaches to a call (<xref target="cc-token"/>).</dd>
       </dl>
     </section>
 
@@ -258,6 +269,7 @@
             <tr><td>remote</td><td>A job or resource started on another system</td><td>Invoke its cancel operation</td></tr>
           </tbody>
         </table>
+        <t>A tool or credential grant also carries an action class (<xref target="cc-classes"/>).</t>
         <t>A grant is in one of five states: active, suspended, revoked, expired or spent. Every
         grant has an expiry time. A grant that is not renewed before its expiry becomes expired, so
         that an agent whose Warden is unreachable loses its capabilities.</t>
@@ -616,6 +628,7 @@ lower-alnum = %x61-7A / DIGIT
             <tr><th>Order in force</th><th>New calls at the gate</th><th>Calls already released</th></tr>
           </thead>
           <tbody>
+            <tr><td>none</td><td>Pass</td><td>go</td></tr>
             <tr><td>throttle</td><td>Slowed</td><td>go</td></tr>
             <tr><td>hold</td><td>Refused</td><td>wait</td></tr>
             <tr><td>halt</td><td>Refused</td><td>May finish: go until the halt deadline</td></tr>
@@ -681,7 +694,7 @@ lower-alnum = %x61-7A / DIGIT
       <t>A reset record has the members "type" (the string "reset"), "v", "id", "target", "reason",
       "issued_by", "issued_at", "expires_at" and "epoch", with the meanings given for an order. The
       issuer of a reset <bcp14>MUST</bcp14> be of type "operator". A Warden <bcp14>MUST</bcp14>
-      validate a reset as it validates an order, with the two kinds exchanged in the last check: a
+      validate a reset as it validates an order, with the two kinds exchanged in check 5: a
       reset is discarded if an order with a higher epoch and an overlapping target has been
       accepted, or if the Warden has applied any hold or kill to the target after the reset was
       issued. A Warden <bcp14>MUST</bcp14> additionally check that the issuer holds the authority
@@ -745,7 +758,7 @@ lower-alnum = %x61-7A / DIGIT
         reset does not restore grants, so that a reset alone does not return capability to an
         agent.</t>
       </section>
-      <section>
+      <section anchor="availability">
         <name>Availability</name>
         <t>The watchdog behaviour of <xref target="watchdog"/> causes agents to be held or killed when
         their Warden cannot be reached. This is deliberate, but it makes the Warden and the path to
@@ -794,7 +807,7 @@ lower-alnum = %x61-7A / DIGIT
         <t>A go is valid for a short time. An order that arrives within that time can arrive too
         late; the call is then reported as committed.</t>
         <t>If the Warden cannot be reached, receiving systems abort. This is the intended
-        direction of failure and has the cost described under Availability.</t>
+        direction of failure and has the cost described in <xref target="availability"/>.</t>
       </section>
     </section>
 
@@ -1104,7 +1117,7 @@ lower-alnum = %x61-7A / DIGIT
   "name": "anl://alex/coder/r-7f3a",
   "digest": "n4bQgYhMfWWaL-qgxVrQFaO_TxsrC4Is0V1sFbDwCgg",
   "class": "final",
-  "expires_at": "2026-11-30T17:59:58Z"
+  "expires_at": "2026-11-30T18:00:20Z"
 }
 ]]></sourcecode>
         <t>The check sent by the receiving system, and the verdict after the kill order of the
@@ -1165,6 +1178,8 @@ lower-alnum = %x61-7A / DIGIT
         <li>How an unknown or indeterminate outcome is later resolved is not specified.</li>
         <li>Whether a released call with an unknown, indeterminate, partial or undo-failed outcome
         makes the result "severed" is not decided.</li>
+        <li>A verdict carries no time and is not bound to the check it answers, so a verdict of go
+        could be presented again later. How a verdict is bound to one check is not specified.</li>
       </ul>
     </section>
   </back>

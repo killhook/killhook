@@ -256,7 +256,8 @@
         "name": { "$ref": "#/$defs/anlName" },
         "digest": { "description": "SHA-256 digest of the exact action: method, target and body.", "type": "string", "minLength": 1 },
         "class": { "$ref": "#/$defs/actionClass" },
-        "expires_at": { "description": "Limits when the token may first be presented.", "$ref": "#/$defs/timestamp" }
+        "expires_at": { "description": "Limits when the token may first be presented.", "$ref": "#/$defs/timestamp" },
+        "ext": { "$ref": "#/$defs/ext" }
       }
     },
     "check": {
@@ -282,7 +283,8 @@
         "call_id": { "$ref": "#/$defs/id" },
         "step": { "type": "integer", "minimum": 1 },
         "verdict": { "enum": [0, 1, 2] },
-        "reason": { "description": "20 killed, 21 expired, 22 mismatch, 23 duplicate, 24 no answer.", "enum": [20, 21, 22, 23, 24] }
+        "reason": { "description": "20 killed, 21 expired, 22 mismatch, 23 duplicate, 24 no answer.", "enum": [20, 21, 22, 23, 24] },
+        "ext": { "$ref": "#/$defs/ext" }
       },
       "allOf": [
         { "if": { "properties": { "verdict": { "const": 2 } }, "required": ["verdict"] }, "then": { "required": ["reason"] }, "else": { "not": { "required": ["reason"] } } }
