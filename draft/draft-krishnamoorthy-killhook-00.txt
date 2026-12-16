@@ -5,9 +5,9 @@
 Network Working Group                               M. V. Krishnamoorthy
 Internet-Draft                                           K. V. Palavesam
 Intended status: Experimental                              V. Thirumalai
-Expires: 12 June 2027                                        K. K. Bandi
+Expires: 19 June 2027                                        K. K. Bandi
                                                              Independent
-                                                         9 December 2026
+                                                        16 December 2026
 
 
 KillHook: Authenticated Stop Orders and Verified Outcomes for AI Agents
@@ -42,7 +42,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -53,7 +53,7 @@ Copyright Notice
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 1]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 1]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -109,7 +109,7 @@ Table of Contents
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 2]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 2]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -165,7 +165,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 3]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 3]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -221,7 +221,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 4]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 4]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -277,7 +277,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 5]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 5]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -333,7 +333,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 6]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 6]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -389,7 +389,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 7]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 7]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -445,7 +445,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 8]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 8]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -501,7 +501,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                  [Page 9]
+Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 9]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -557,7 +557,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 10]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 10]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -613,7 +613,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 11]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 11]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -669,7 +669,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 12]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 12]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -725,7 +725,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 13]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 13]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -781,7 +781,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 14]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 14]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -837,7 +837,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 15]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 15]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -893,7 +893,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 16]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 16]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -949,7 +949,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 17]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 17]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1005,7 +1005,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 18]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 18]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1061,7 +1061,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 19]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 19]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1117,7 +1117,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 20]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 20]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1173,7 +1173,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 21]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 21]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1229,7 +1229,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 22]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 22]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1285,7 +1285,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 23]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 23]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1341,7 +1341,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 24]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 24]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1397,7 +1397,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 25]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 25]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1453,7 +1453,7 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 26]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 26]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1509,7 +1509,7 @@ A.1.  A Kill Order Raised by a Rule
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 27]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 27]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1565,7 +1565,7 @@ A.2.  The Report for One Run Beneath the Target
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 28]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 28]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1621,7 +1621,7 @@ A.4.  A Released Call Stopped by a Kill
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 29]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 29]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1677,7 +1677,7 @@ Authors' Addresses
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 30]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 30]
 
 Internet-Draft                  KillHook                   December 2026
 
@@ -1733,4 +1733,4 @@ Internet-Draft                  KillHook                   December 2026
 
 
 
-Krishnamoorthy, et al.    Expires 12 June 2027                 [Page 31]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 31]
