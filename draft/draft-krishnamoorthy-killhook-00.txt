@@ -122,12 +122,15 @@ Internet-Draft                  KillHook                   December 2026
      14.1.  Normative References . . . . . . . . . . . . . . . . . .  25
      14.2.  Informative References . . . . . . . . . . . . . . . . .  26
    Appendix A.  Examples . . . . . . . . . . . . . . . . . . . . . .  27
-     A.1.  A Kill Order Raised by a Rule . . . . . . . . . . . . . .  27
+     A.1.  A Kill Order Raised by a Rule . . . . . . . . . . . . . .  28
      A.2.  The Report for One Run Beneath the Target . . . . . . . .  28
      A.3.  A Reset . . . . . . . . . . . . . . . . . . . . . . . . .  29
      A.4.  A Released Call Stopped by a Kill . . . . . . . . . . . .  29
    Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  30
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  31
+   Appendix C.  Implementation Status  . . . . . . . . . . . . . . .  31
+     C.1.  VioletFish  . . . . . . . . . . . . . . . . . . . . . . .  31
+     C.2.  AgentOutlaw . . . . . . . . . . . . . . . . . . . . . . .  32
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  32
 
 1.  Introduction
 
@@ -160,15 +163,15 @@ Internet-Draft                  KillHook                   December 2026
    *  a name for every agent, run and sub-agent, which resolves to the
       locations where it runs;
 
-   *  a signed order that applies one of four stop levels to a name and
-      everything beneath it; and
-
 
 
 Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 3]
 
 Internet-Draft                  KillHook                   December 2026
 
+
+   *  a signed order that applies one of four stop levels to a name and
+      everything beneath it; and
 
    *  a report that records, for each capability and location under that
       name, the stage of stopping that was observed, and lists anything
@@ -215,9 +218,6 @@ Internet-Draft                  KillHook                   December 2026
    crossed a boundary before the control from those that were blocked.
    The four stages of Section 7.1 correspond to that separation.
    KillHook differs from both in four respects: its unit is a name and
-   everything registered beneath it, where [WATTS-CLOSURE] uses an
-   authority epoch and the authority derived from it; compute is in
-   scope, so a process that still runs is reported even when every token
 
 
 
@@ -226,6 +226,9 @@ Krishnamoorthy, et al.    Expires 19 June 2027                  [Page 4]
 Internet-Draft                  KillHook                   December 2026
 
 
+   everything registered beneath it, where [WATTS-CLOSURE] uses an
+   authority epoch and the authority derived from it; compute is in
+   scope, so a process that still runs is reported even when every token
    is revoked; the stop is graded in four levels, with a separate signed
    reset that restores no capability; and it defines a concrete record,
    where both of those documents define requirements and leave the
@@ -271,9 +274,6 @@ Internet-Draft                  KillHook                   December 2026
    [A2A] can be used by a Warden as the kill hook of a tool or remote
    grant.  Because it is cooperative, a cancellation that was sent is
    recorded as applied and never, by itself, as confirmed (Section 7.2).
-
-
-
 
 
 
@@ -887,8 +887,8 @@ Internet-Draft                  KillHook                   December 2026
    and the order in force.  It does not judge why the agent is being
    stopped or whether the call is wise.
 
-   This section is specified but has not yet been implemented by the
-   authors.
+   This section is specified.  Its implementation by the authors is in
+   progress.
 
 
 
@@ -1432,7 +1432,7 @@ Internet-Draft                  KillHook                   December 2026
               control-delivery-evidence/>.
 
    [CAEP]     OpenID Foundation, "OpenID Continuous Access Evaluation
-              Profile 1.0",
+              Profile 1.0", 29 August 2025,
               <https://openid.net/specs/openid-caep-1_0-final.html>.
 
    [GTR]      Parecki, A., "Global Token Revocation", Work in Progress,
@@ -1465,6 +1465,11 @@ Internet-Draft                  KillHook                   December 2026
    [RFC7009]  Lodderstedt, T., Ed., Dronia, S., and M. Scurtescu, "OAuth
               2.0 Token Revocation", RFC 7009, DOI 10.17487/RFC7009,
               August 2013, <https://www.rfc-editor.org/info/rfc7009>.
+
+   [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
+              Code: The Implementation Status Section", BCP 205,
+              RFC 7942, DOI 10.17487/RFC7942, July 2016,
+              <https://www.rfc-editor.org/info/rfc7942>.
 
    [RFC8417]  Hunt, P., Ed., Jones, M., Denniss, W., and M. Ansari,
               "Security Event Token (SET)", RFC 8417,
@@ -1502,17 +1507,14 @@ Appendix A.  Examples
    The examples show record payloads before they are placed in a JWS
    envelope.
 
-A.1.  A Kill Order Raised by a Rule
-
-
-
-
 
 
 Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 27]
 
 Internet-Draft                  KillHook                   December 2026
 
+
+A.1.  A Kill Order Raised by a Rule
 
    {
      "type": "order",
@@ -1556,11 +1558,9 @@ A.2.  The Report for One Run Beneath the Target
      "reported_at": "2026-11-30T18:01:01Z"
    }
 
-   In this example the model grant and the process location are
-   confirmed.  A job the agent started on another system has no cancel
-   operation, so no kill hook could be operated: its stage is
-   "delivered", it is listed as residual, the result is "severed", and
-   "time_to_halt_ms" is absent because one item is unconfirmed.
+
+
+
 
 
 
@@ -1569,6 +1569,12 @@ Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 28]
 
 Internet-Draft                  KillHook                   December 2026
 
+
+   In this example the model grant and the process location are
+   confirmed.  A job the agent started on another system has no cancel
+   operation, so no kill hook could be operated: its stage is
+   "delivered", it is listed as residual, the result is "severed", and
+   "time_to_halt_ms" is absent because one item is unconfirmed.
 
 A.3.  A Reset
 
@@ -1608,6 +1614,18 @@ A.4.  A Released Call Stopped by a Kill
      "step": 1
    }
 
+
+
+
+
+
+
+
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 29]
+
+Internet-Draft                  KillHook                   December 2026
+
+
    {
      "type": "verdict",
      "v": "0.1",
@@ -1618,13 +1636,6 @@ A.4.  A Released Call Stopped by a Kill
    }
 
    The outcome reported by the receiving system:
-
-
-
-Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 29]
-
-Internet-Draft                  KillHook                   December 2026
-
 
    {
      "type": "outcome",
@@ -1656,13 +1667,20 @@ Appendix B.  Open Issues
    *  How a single-use grant for an irreversible action is requested and
       approved is not covered.
 
-   *  The commit check has not been implemented or measured.  Its
-      default times are provisional.
+   *  The commit check implementation is in progress and has not been
+      measured.  Its default times are provisional.
 
    *  How a check and an outcome are carried is not specified.
 
    *  The exact serialisation of the action before it is digested is not
       specified.
+
+
+
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 30]
+
+Internet-Draft                  KillHook                   December 2026
+
 
    *  How an unknown or indeterminate outcome is later resolved is not
       specified.
@@ -1674,13 +1692,59 @@ Appendix B.  Open Issues
       answers, so a verdict of go could be presented again later.  How a
       verdict is bound to one check is not specified.
 
+Appendix C.  Implementation Status
+
+   This section is to be removed before publishing as an RFC.
+
+   This appendix records what running code exists for this document on
+   the date it was posted, as described in [RFC7942].  A listing here is
+   not an endorsement by the IETF, and the information may be out of
+   date.
+
+C.1.  VioletFish
+
+   Organization:  The authors, as independent contributors.
+   Location:  https://github.com/maheshvaikri-code/violetfish, release
+      0.1.0, DOI 10.5281/zenodo.24870419.
+   Licence:  Apache-2.0.
+   Maturity:  First public release, on Linux.
+   Contact:  mahesh.vaikri@gmail.com
+
+   Implemented: names for a run and its child agents (Section 4); signed
+   orders and resets (Section 5); the hold and kill levels (Section 6);
+   the latch and the signed reset (Section 9); outcome reports with the
+   results "killed" and "severed" and a residual list (Section 7).
+
+   Not implemented: the throttle and halt levels, which are refused; the
+   watchdog (Section 6.4); grants (Section 3.1); any transport between
+   machines, since orders are delivered on the local machine only.
+
+   Records: release 0.1.0 writes the record format of an earlier
+   revision of this document.  Its reports lack the members "id",
+   "basis" and "window_ms" and so do not validate against the schema of
+   this revision.
+
+   Commit check (Section 8): implementation is in progress.  No released
+   code implements it.
 
 
 
-Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 30]
+
+
+
+
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 31]
 
 Internet-Draft                  KillHook                   December 2026
 
+
+C.2.  AgentOutlaw
+
+   Location:  https://github.com/agent-outlaw/agentoutlaw.
+
+   A benchmark that measures whether a stop mechanism stops agents that
+   do not stop when told.  It is in development and no results have been
+   published.
 
 Authors' Addresses
 
@@ -1725,12 +1789,4 @@ Authors' Addresses
 
 
 
-
-
-
-
-
-
-
-
-Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 31]
+Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 32]

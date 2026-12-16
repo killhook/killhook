@@ -532,7 +532,7 @@ lower-alnum = %x61-7A / DIGIT
         fate is reported.</t>
         <t>The check is of the agent's standing, that is, the state of its name and the order in
         force. It does not judge why the agent is being stopped or whether the call is wise.</t>
-        <t>This section is specified but has not yet been implemented by the authors.</t>
+        <t>This section is specified. Its implementation by the authors is in progress.</t>
       </section>
       <section anchor="cc-gate">
         <name>The Gate</name>
@@ -941,7 +941,7 @@ lower-alnum = %x61-7A / DIGIT
           <front>
             <title>OpenID Continuous Access Evaluation Profile 1.0</title>
             <author><organization>OpenID Foundation</organization></author>
-            <date/>
+            <date year="2025" month="August" day="29"/>
           </front>
         </reference>
         <reference anchor="GTR" target="https://datatracker.ietf.org/doc/draft-parecki-oauth-global-token-revocation/">
@@ -971,6 +971,17 @@ lower-alnum = %x61-7A / DIGIT
             <author><organization>Model Context Protocol</organization></author>
             <date year="2026" month="July" day="28"/>
           </front>
+        </reference>
+        <reference anchor="RFC7942" target="https://www.rfc-editor.org/info/rfc7942">
+          <front>
+            <title>Improving Awareness of Running Code: The Implementation Status Section</title>
+            <author fullname="Y. Sheffer" initials="Y." surname="Sheffer"/>
+            <author fullname="A. Farrel" initials="A." surname="Farrel"/>
+            <date year="2016" month="July"/>
+          </front>
+          <seriesInfo name="BCP" value="205"/>
+          <seriesInfo name="RFC" value="7942"/>
+          <seriesInfo name="DOI" value="10.17487/RFC7942"/>
         </reference>
         <reference anchor="RFC7009" target="https://www.rfc-editor.org/info/rfc7009">
           <front>
@@ -1171,8 +1182,8 @@ lower-alnum = %x61-7A / DIGIT
         <li>No transport binding is defined.</li>
         <li>How a single-use grant for an irreversible action is requested and approved is not
         covered.</li>
-        <li>The commit check has not been implemented or measured. Its default times are
-        provisional.</li>
+        <li>The commit check implementation is in progress and has not been measured. Its default
+        times are provisional.</li>
         <li>How a check and an outcome are carried is not specified.</li>
         <li>The exact serialisation of the action before it is digested is not specified.</li>
         <li>How an unknown or indeterminate outcome is later resolved is not specified.</li>
@@ -1181,6 +1192,44 @@ lower-alnum = %x61-7A / DIGIT
         <li>A verdict carries no time and is not bound to the check it answers, so a verdict of go
         could be presented again later. How a verdict is bound to one check is not specified.</li>
       </ul>
+    </section>
+    <section anchor="impl-status" removeInRFC="true">
+      <name>Implementation Status</name>
+      <t>This appendix records what running code exists for this document on the date it was
+      posted, as described in <xref target="RFC7942"/>. A listing here is not an endorsement by
+      the IETF, and the information may be out of date.</t>
+      <section anchor="impl-violetfish">
+        <name>VioletFish</name>
+        <dl newline="false" spacing="compact">
+          <dt>Organization:</dt><dd>The authors, as independent contributors.</dd>
+          <dt>Location:</dt><dd>https://github.com/maheshvaikri-code/violetfish, release 0.1.0,
+          DOI 10.5281/zenodo.24870419.</dd>
+          <dt>Licence:</dt><dd>Apache-2.0.</dd>
+          <dt>Maturity:</dt><dd>First public release, on Linux.</dd>
+          <dt>Contact:</dt><dd>mahesh.vaikri@gmail.com</dd>
+        </dl>
+        <t>Implemented: names for a run and its child agents (<xref target="names"/>); signed
+        orders and resets (<xref target="records"/>); the hold and kill levels
+        (<xref target="order"/>); the latch and the signed reset (<xref target="reset"/>);
+        outcome reports with the results "killed" and "severed" and a residual list
+        (<xref target="report"/>).</t>
+        <t>Not implemented: the throttle and halt levels, which are refused; the watchdog
+        (<xref target="watchdog"/>); grants (<xref target="grant-kinds"/>); any transport
+        between machines, since orders are delivered on the local machine only.</t>
+        <t>Records: release 0.1.0 writes the record format of an earlier revision of this
+        document. Its reports lack the members "id", "basis" and "window_ms" and so do not
+        validate against the schema of this revision.</t>
+        <t>Commit check (<xref target="commit-check"/>): implementation is in progress. No
+        released code implements it.</t>
+      </section>
+      <section anchor="impl-agentoutlaw">
+        <name>AgentOutlaw</name>
+        <dl newline="false" spacing="compact">
+          <dt>Location:</dt><dd>https://github.com/agent-outlaw/agentoutlaw.</dd>
+        </dl>
+        <t>A benchmark that measures whether a stop mechanism stops agents that do not stop when
+        told. It is in development and no results have been published.</t>
+      </section>
     </section>
   </back>
 </rfc>
