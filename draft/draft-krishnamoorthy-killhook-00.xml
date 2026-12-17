@@ -1217,8 +1217,8 @@ lower-alnum = %x61-7A / DIGIT
         (<xref target="watchdog"/>); grants (<xref target="grant-kinds"/>); any transport
         between machines, since orders are delivered on the local machine only.</t>
         <t>Records: release 0.1.0 writes the record format of an earlier revision of this
-        document. Its reports lack the members "id", "basis" and "window_ms" and so do not
-        validate against the schema of this revision.</t>
+        document. Its reports lack the members "id", "basis" and "window_ms", which this
+        revision requires.</t>
         <t>Commit check (<xref target="commit-check"/>): implementation is in progress. No
         released code implements it.</t>
       </section>

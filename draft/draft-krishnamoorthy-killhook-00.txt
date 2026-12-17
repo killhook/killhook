@@ -129,7 +129,7 @@ Internet-Draft                  KillHook                   December 2026
    Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  30
    Appendix C.  Implementation Status  . . . . . . . . . . . . . . .  31
      C.1.  VioletFish  . . . . . . . . . . . . . . . . . . . . . . .  31
-     C.2.  AgentOutlaw . . . . . . . . . . . . . . . . . . . . . . .  32
+     C.2.  AgentOutlaw . . . . . . . . . . . . . . . . . . . . . . .  31
    Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  32
 
 1.  Introduction
@@ -1721,14 +1721,14 @@ C.1.  VioletFish
 
    Records: release 0.1.0 writes the record format of an earlier
    revision of this document.  Its reports lack the members "id",
-   "basis" and "window_ms" and so do not validate against the schema of
-   this revision.
+   "basis" and "window_ms", which this revision requires.
 
    Commit check (Section 8): implementation is in progress.  No released
    code implements it.
 
+C.2.  AgentOutlaw
 
-
+   Location:  https://github.com/agent-outlaw/agentoutlaw.
 
 
 
@@ -1737,10 +1737,6 @@ Krishnamoorthy, et al.    Expires 19 June 2027                 [Page 31]
 
 Internet-Draft                  KillHook                   December 2026
 
-
-C.2.  AgentOutlaw
-
-   Location:  https://github.com/agent-outlaw/agentoutlaw.
 
    A benchmark that measures whether a stop mechanism stops agents that
    do not stop when told.  It is in development and no results have been
@@ -1778,6 +1774,10 @@ Authors' Addresses
    United States of America
    Email: calyan.bandi@gmail.com
    URI:   https://orcid.org/0009-0005-6541-0048
+
+
+
+
 
 
 

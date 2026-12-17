@@ -2,14 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://killhook.dev/schema/0.1/killhook.schema.json",
   "title": "KillHook records, v0.1",
-  "description": "Payload schemas for the KillHook protocol. Every record is carried as the payload of a JWS envelope signed with Ed25519; the signature lives in the envelope, not in the payload. The $id is a placeholder until a domain is chosen.",
+  "description": "Payload schemas for the KillHook protocol. Every record is carried as the payload of a JWS envelope signed with Ed25519; the signature lives in the envelope, not in the payload. A check and an outcome are plain JSON objects and are not signed.",
   "oneOf": [
     { "$ref": "#/$defs/nameRecord" },
     { "$ref": "#/$defs/grant" },
     { "$ref": "#/$defs/grantRequest" },
     { "$ref": "#/$defs/order" },
     { "$ref": "#/$defs/report" },
-    { "$ref": "#/$defs/reset" }
+    { "$ref": "#/$defs/reset" },
+    { "$ref": "#/$defs/callToken" },
+    { "$ref": "#/$defs/check" },
+    { "$ref": "#/$defs/verdict" },
+    { "$ref": "#/$defs/outcome" }
   ],
   "$defs": {
     "version": { "const": "0.1" },
