@@ -23,7 +23,8 @@ runs, never on messages sent to the agent, so the agent cannot ignore it.
 It applies to any agent, whatever its task, and is independent of any agent
 framework, agent-to-agent protocol or tool protocol.
 
-> **Status: individual Internet-Draft, version 00, not yet submitted.**
+> **Status: individual Internet-Draft, version 00, posted at the IETF on 16 December 2026:**
+> <https://datatracker.ietf.org/doc/draft-krishnamoorthy-killhook/>.
 > Experimental. The record formats may change. See "Open Issues" in the draft.
 
 ## What is here
@@ -76,4 +77,4 @@ direction. The authors review and are responsible for all of it.
 
 The schema, examples and other files in this repository are under the Apache
 License 2.0; see [LICENSE](LICENSE). The Internet-Draft carries its own notice
-and, once submitted, is subject to the IETF Trust's legal provisions.
+and is subject to the IETF Trust's legal provisions.
