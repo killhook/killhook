@@ -163,7 +163,7 @@
         "issued_by": { "$ref": "#/$defs/issuer" },
         "issued_at": { "$ref": "#/$defs/timestamp" },
         "expires_at": { "$ref": "#/$defs/timestamp" },
-        "epoch": { "description": "Per-issuer counter that only increases. A receiver rejects any epoch it has already seen from that issuer.", "type": "integer", "minimum": 0 },
+        "epoch": { "description": "Per-issuer counter. Epochs need not be unique, and a receiver does not require the epochs of successive orders to increase. The epoch orders a reset relative to an order, and an order relative to a reset, from the same issuer.", "type": "integer", "minimum": 0 },
         "deadline": { "description": "For halt: when it escalates to kill.", "$ref": "#/$defs/timestamp" },
         "require": { "$ref": "#/$defs/stage" },
         "ext": { "$ref": "#/$defs/ext" }
